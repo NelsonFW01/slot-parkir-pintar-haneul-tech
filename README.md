@@ -2,7 +2,7 @@
 
 **Tim Haneul Tech, Universitas Bina Nusantara (BINUS)**: Nelson Ferdinand Wangsaputra (ketua), Albertus Januario, Reynard Adrian, Gilmore.
 
-Video demo: https://drive.google.com/file/d/1kzWN2YSjjqs_wpn479VDlZab3lrGTEu9/view?usp=drivesdk](https://drive.google.com/drive/folders/1CEJz2StHDF9kd9cT3pUr5CjN02oBwydf
+Video demo: https://drive.google.com/drive/folders/1CEJz2StHDF9kd9cT3pUr5CjN02oBwydf
 
 Mendeteksi status 1 slot parkir miniatur: **Kosong / Manuver / Terisi**.
 Dua sumber data digabung:
@@ -17,7 +17,7 @@ IR ──► ESP32 DevKit ──Serial "DATA,4 fitur IR"──► bridge.py ─�
                                                      ▲                                  │
 ESP32-CAM ──WiFi, foto /capture 2x per detik─────────┘ (3 fitur kamera)                 └──► data/live_log.csv ──► dashboard Streamlit
 ```
-ESP32-CAM hanya mengambil foto dan menyajikannya lewat WiFi. Inferensi model berjalan di komputer (Python), sesuai tabel PDF ("AI Inference: Python / Edge"). Jika tidak ada label masuk selama 5 detik (bridge mati, kamera putus), ESP32 DevKit beralih ke **model edge** yang berjalan di dirinya sendiri (lihat bagian Edge AI). Jika model edge belum dibuat, semua output dimatikan.
+ESP32-CAM hanya mengambil foto dan menyajikannya lewat WiFi. Inferensi model berjalan di komputer (Python). Jika tidak ada label masuk selama 5 detik (bridge mati, kamera putus), ESP32 DevKit beralih ke **model edge** yang berjalan di dirinya sendiri (lihat bagian Edge AI). Jika model edge belum dibuat, semua output dimatikan.
 
 ### Dua arsitektur model (dibandingkan otomatis)
 `train_model.py` melatih dan membandingkan tiga model dengan cross-validation:
@@ -28,10 +28,10 @@ ESP32-CAM hanya mengambil foto dan menyajikannya lewat WiFi. Inferensi model ber
 Pada data maket kami, model **Gabungan-RandomForest** terpilih (CV F1 macro 1,000; rincian di `model/metrics.json`). Paksa arsitektur lain dengan `python train_model.py --arch cascade` atau `--arch fused`.
 
 ### Edge AI (gratis, tanpa Edge Impulse)
-Setelah training, `train_model.py` melatih satu **DecisionTree kecil** dari 4 fitur IR (yang sudah dihitung ESP32 sendiri) dan mengubahnya menjadi kode C: `parkir_pintar/edge_model.h`. Kode itu di-upload bersama sketch, sehingga ESP32 memprediksi sendiri **tanpa PC dan tanpa internet**. Isinya hasil training dari data Anda, bukan aturan tulisan tangan. Tidak ada library atau layanan berbayar.
+Setelah training, `train_model.py` melatih satu **DecisionTree kecil** dari 4 fitur IR (yang sudah dihitung ESP32 sendiri) dan mengubahnya menjadi kode C: `parkir_pintar/edge_model.h`. Kode itu di-upload bersama sketch, sehingga ESP32 memprediksi sendiri **tanpa PC dan tanpa internet**. Isinya hasil training dari data kami, bukan aturan tulisan tangan. Tidak ada library atau layanan berbayar.
 - **Model PC** (IR + kamera, lebih akurat) memberi label saat bridge berjalan. OLED menampilkan "PC".
 - **Model edge** (IR saja, jalan di ESP32) menggantikan otomatis saat PC atau kamera mati. OLED menampilkan "EDGE".
-- ESP32 mengirim `EDGE,<label>` tiap detik. Dashboard menampilkan label model edge dan apakah sama atau beda dengan model PC. Hasil perbandingannya bagus untuk laporan: model edge lebih sederhana dan sedikit kurang akurat, tapi tetap bekerja saat PC mati.
+- ESP32 mengirim `EDGE,<label>` tiap detik. Dashboard menampilkan label model edge dan apakah sama atau beda dengan model PC. Model edge lebih sederhana dan sedikit kurang akurat, tapi tetap bekerja saat PC mati.
 - Setelah `python train_model.py`, `parkir_pintar/edge_model.h` diperbarui. **Upload ulang sketch ke ESP32 DevKit** setelah itu.
 - Akurasi model edge dicatat di `model/metrics.json` bagian `edge`.
 
@@ -117,7 +117,7 @@ pip install -r requirements.txt
 Arduino IDE untuk DevKit: library **Adafruit SSD1306** dan **Adafruit GFX**, board "ESP32 Dev Module", upload `parkir_pintar/parkir_pintar.ino`. Layar OLED kosong: ganti `OLED_ADDR` ke `0x3D`. Relay terbalik: ubah `RELAY_ACTIVE_LOW`. IR terbalik: ubah `IR_ACTIVE_LOW`. Tutup Serial Monitor sebelum menjalankan Python.
 
 ## 9. Kalibrasi dan ambil data
-Ganti `COM3` dengan port DevKit dan alamat kamera dengan milik Anda.
+Ganti `COM3` dengan port DevKit dan alamat kamera dengan milik sendiri.
 ```
 python calibrate.py --cam http://192.168.1.50        (slot kosong, tanpa tangan)
 python collect_data.py --port COM3 --cam http://192.168.1.50 --label Kosong  --n 60
@@ -125,11 +125,11 @@ python collect_data.py --port COM3 --cam http://192.168.1.50 --label Manuver --n
 python collect_data.py --port COM3 --cam http://192.168.1.50 --label Terisi  --n 60
 ```
 Skenario:
-- **Kosong**: slot kosong, tidak ada tangan atau bayangan di area kamera dan IR. Sisihkan sekitar 15 dari 60 jendela untuk kasus **tangan melambai di depan kamera tanpa menyentuh area IR** (tetap label Kosong). Ini mengajari model bahwa kamera saja bisa salah.
+- **Kosong**: slot kosong, tidak ada tangan atau bayangan di area kamera dan IR.
 - **Manuver**: geser mobil masuk-keluar slot berulang (maju, mundur, miring), jangan berhenti lama.
 - **Terisi**: mobil diam di slot, jauhkan tangan dari area kamera.
 
-Tiap kelas sekitar 5 menit (60 jendela x 5 detik, total 180 baris). Ulangi `calibrate.py` bila kamera bergeser atau cahaya ruangan berubah banyak, lalu ambil data ulang.
+Tiap kelas sekitar 5 menit (60 jendela x 5 detik, total 180 baris; dataset di repo ini berisi 210 baris, 70 per kelas). Ulangi `calibrate.py` bila kamera bergeser atau cahaya ruangan berubah banyak, lalu ambil data ulang.
 
 ## 10. Latih dan jalankan
 ```
@@ -174,7 +174,7 @@ Kecerahan foto diratakan (median) sebelum dibandingkan, jadi perubahan cahaya ya
 
 ## 14. Keterbatasan 
 - Prototipe 1 slot dengan mobil mainan. Metode foto dibandingkan slot kosong butuh kamera tetap, jadi tidak berlaku untuk kamera yang bergeser.
-- Perubahan cahaya besar dan mendadak, atau bayangan tangan, bisa dianggap benda. Itu sebabnya ada uji ketahanan di tabel uji.
+- Perubahan cahaya besar dan mendadak, atau bayangan tangan, bisa dianggap benda.
 - Model PC (IR + kamera) berjalan di komputer. Model edge di ESP32 hanya memakai IR, jadi lebih sederhana dan kurang akurat. Edge Impulse (deteksi objek di ESP32-CAM) bisa jadi pengembangan lanjutan.
 - Dataset kecil (210 baris) dari satu maket, sehingga akurasi 100% pada data uji bukan jaminan di kondisi nyata.
 - Relay tanpa beban hanya simulasi palang atau lampu.
