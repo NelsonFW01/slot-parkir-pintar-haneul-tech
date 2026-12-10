@@ -1,0 +1,83 @@
+{
+  "model": "Gabungan-RandomForest",
+  "features": [
+    "ir_ratio",
+    "ir_changes",
+    "ir_longest",
+    "ir_since_change",
+    "cam_occ",
+    "cam_motion",
+    "cam_motion_max"
+  ],
+  "n_samples": 210,
+  "n_train": 168,
+  "n_test": 42,
+  "cv_f1_macro": {
+    "Gabungan-RandomForest": 1.0,
+    "Gabungan-DecisionTree": 0.9942028985507246,
+    "Berlapis-RandomForest (kamera lalu IR)": 0.9822884748102141
+  },
+  "stress_test": {
+    "Kamera buta, IR masih bekerja (kendaraan sebenarnya ada)": {
+      "Gabungan-RandomForest": 0.8571428571428571,
+      "Gabungan-DecisionTree": 0.5,
+      "Berlapis-RandomForest (kamera lalu IR)": 0.10714285714285714
+    }
+  },
+  "edge": {
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0,
+    "confusion_matrix": [
+      [
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        14
+      ]
+    ],
+    "n_nodes": 5,
+    "features": [
+      "ir_ratio",
+      "ir_changes",
+      "ir_longest",
+      "ir_since_change"
+    ]
+  },
+  "accuracy": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "f1_macro": 1.0,
+  "confusion_matrix": [
+    [
+      14,
+      0,
+      0
+    ],
+    [
+      0,
+      14,
+      0
+    ],
+    [
+      0,
+      0,
+      14
+    ]
+  ],
+  "labels": [
+    "Kosong",
+    "Manuver",
+    "Terisi"
+  ]
+}

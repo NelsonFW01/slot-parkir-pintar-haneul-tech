@@ -1,0 +1,8 @@
+pandas
+numpy
+scikit-learn==1.8.0
+joblib
+matplotlib
+pyserial
+pillow
+streamlit>=1.50
