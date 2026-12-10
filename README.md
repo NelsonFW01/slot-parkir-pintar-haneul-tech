@@ -172,7 +172,7 @@ Kecerahan foto diratakan (median) sebelum dibandingkan, jadi perubahan cahaya ya
 - **OLED tidak pernah menampilkan EDGE**: `edge_model.h` masih placeholder. Jalankan `train_model.py`, lalu upload ulang sketch.
 - **Akurasi rendah**: ambil lebih banyak data Manuver dengan variasi kecepatan dan arah.
 
-## 14. Keterbatasan (tulis jujur di laporan)
+## 14. Keterbatasan 
 - Prototipe 1 slot dengan mobil mainan. Metode foto dibandingkan slot kosong butuh kamera tetap, jadi tidak berlaku untuk kamera yang bergeser.
 - Perubahan cahaya besar dan mendadak, atau bayangan tangan, bisa dianggap benda. Itu sebabnya ada uji ketahanan di tabel uji.
 - Model PC (IR + kamera) berjalan di komputer. Model edge di ESP32 hanya memakai IR, jadi lebih sederhana dan kurang akurat. Edge Impulse (deteksi objek di ESP32-CAM) bisa jadi pengembangan lanjutan.
