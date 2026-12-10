@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/live_log.csv
+data/latest.jpg
+data/latest.jpg.tmp
