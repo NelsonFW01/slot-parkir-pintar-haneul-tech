@@ -2,7 +2,7 @@
 
 **Tim Haneul Tech, Universitas Bina Nusantara (BINUS)**: Nelson Ferdinand Wangsaputra (ketua), Albertus Januario, Reynard Adrian, Gilmore.
 
-Video demo: https://drive.google.com/file/d/1kzWN2YSjjqs_wpn479VDlZab3lrGTEu9/view?usp=drivesdk
+Video demo: https://drive.google.com/file/d/1kzWN2YSjjqs_wpn479VDlZab3lrGTEu9/view?usp=drivesdk](https://drive.google.com/drive/folders/1CEJz2StHDF9kd9cT3pUr5CjN02oBwydf
 
 Mendeteksi status 1 slot parkir miniatur: **Kosong / Manuver / Terisi**.
 Dua sumber data digabung:
